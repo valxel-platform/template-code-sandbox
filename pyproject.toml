@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Valxel code-execution sandbox template: runs model-written code for agents in single-use, isolated sandboxes (gVisor, no network, limits), as an MCP tool."
 requires-python = ">=3.12"
 dependencies = [
+  "valxel[kafka,metrics,fastapi] @ git+https://github.com/valxel-platform/valxel-py@v0.1.0",
   "mcp>=2.3,<3",
   "httpx>=0.28,<1",
   "uvicorn[standard]>=0.54,<1",
@@ -40,6 +41,9 @@ dev = [
 [build-system]
 requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true  # the platform library, pinned by tag (one version per product)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sandbox"]

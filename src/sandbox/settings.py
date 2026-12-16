@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     rate_burst: int = 10
     per_caller_concurrency: int = 2
     max_concurrency: int = 8
-    # Audit trail (audit.py): "kafka" in deployed environments, "log" locally.
+    # Audit trail (valxel.audit): "kafka" in deployed environments, "log" locally.
     product: str = ""
     environment: str = ""
     data_class: str = "general"

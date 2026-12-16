@@ -10,9 +10,9 @@ import anyio
 import pytest
 import uvicorn
 from mcp.server.auth.provider import AccessToken
+from valxel.audit import Auditor, MemorySink
 
 from sandbox.app import create_app
-from sandbox.audit import Auditor, MemorySink
 from sandbox.executors import LocalExecutor
 from sandbox.settings import Settings
 

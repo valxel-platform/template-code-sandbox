@@ -18,9 +18,10 @@ from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
+from valxel import events
+from valxel.audit import Actor, Auditor, AuditUnavailable, make_sink
 
-from . import events, flags, usage
-from .audit import Actor, Auditor, AuditUnavailable, make_sink
+from . import flags, usage
 from .executors import Executor, Unavailable, make_executor
 from .jobs import Job, Limits, Refused, check
 from .security import Concurrency, RateLimiter, authorize, caller, on_behalf_of
