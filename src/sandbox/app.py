@@ -8,8 +8,9 @@ from typing import Any
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.requests import Request
 from starlette.responses import JSONResponse
+from valxel import cohorts, events, telemetry
 
-from . import cohorts, errors, events, flags, http_metrics, management, telemetry, usage
+from . import errors, flags, http_metrics, management, usage
 from .security import JwtVerifier
 from .server import build_server
 from .settings import Settings
@@ -31,7 +32,7 @@ def create_app(
     async def healthz(request: Request) -> JSONResponse:
         return JSONResponse({"status": "ok"})
 
-    # The usage metrics (usage.py) and the product events counter (events.py) are scraped on the
+    # The usage metrics (usage.py) and the product events counter (valxel.events) are scraped on the
     # management port (management.py, main); the gateway routes only /mcp to the outside.
     events.register(usage.registry)
 
